@@ -20,7 +20,6 @@ const contactFormSchema = z.object({
   email: z.string().email({ message: 'Please enter a valid email.' }),
   subject: z.string().min(5, { message: 'Subject must be at least 5 characters.' }),
   message: z.string().min(10, { message: 'Message must be at least 10 characters.' }),
-  attachment: z.any().optional(),
 });
 
 type ContactFormValues = z.infer<typeof contactFormSchema>;
@@ -120,19 +119,6 @@ export default function ContactPage() {
                         <FormLabel>Message</FormLabel>
                         <FormControl>
                           <Textarea placeholder="Tell us what's on your mind..." className="min-h-[150px]" {...field} />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  <FormField
-                    control={form.control}
-                    name="attachment"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Attachment (optional)</FormLabel>
-                        <FormControl>
-                          <Input type="file" {...form.register('attachment')} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
