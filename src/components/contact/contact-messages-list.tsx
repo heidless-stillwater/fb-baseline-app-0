@@ -1,13 +1,12 @@
 'use client';
 
-import { useCollection, useFirestore } from '@/firebase';
+import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
 import { collection, query, orderBy } from 'firebase/firestore';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { AlertCircle } from 'lucide-react';
-import { useMemo } from 'react';
 
 type ContactMessage = {
   id: string;
@@ -24,12 +23,12 @@ type ContactMessage = {
 export function ContactMessagesList() {
   const firestore = useFirestore();
 
-  const messagesQuery = useMemo(() => {
+  const messagesQuery = useMemoFirebase(() => {
     if (!firestore) return null;
     return query(collection(firestore, 'dth_contactMessages'), orderBy('submissionDate', 'desc'));
   }, [firestore]);
   
-  const { data: messages, isLoading, error } = useCollection<ContactMessage>(messagesQuery, {__memo: true});
+  const { data: messages, isLoading, error } = useCollection<ContactMessage>(messagesQuery);
 
   return (
     <Card>
