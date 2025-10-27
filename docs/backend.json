@@ -473,7 +473,7 @@
   "storage": {
     "structure": [
       {
-        "path": "/dth_attachment/{attachmentId}",
+        "path": "/dth_attachments/{attachmentId}",
         "definition": {
           "description": "Stores attachments for contact messages."
         }

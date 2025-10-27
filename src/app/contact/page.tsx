@@ -59,7 +59,7 @@ export default function ContactPage() {
 
       if (data.attachment && data.attachment.length > 0) {
         const file = data.attachment[0] as File;
-        const storageRef = ref(storage, `dth_attachment/${Date.now()}_${file.name}`);
+        const storageRef = ref(storage, `dth_attachments/${Date.now()}_${file.name}`);
         const uploadResult = await uploadBytes(storageRef, file);
         attachmentUrl = await getDownloadURL(uploadResult.ref);
       }
