@@ -5,21 +5,35 @@ import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { AuthenticatedPageWrapper } from '@/components/layout/authenticated-page-wrapper';
 import { Button } from '@/components/ui/button';
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
+import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Send } from 'lucide-react';
-import { useFirestore } from '@/firebase';
-import { addDoc, collection, serverTimestamp } from 'firebase/firestore';
+import { Send, Paperclip } from 'lucide-react';
+import { useFirestore, useStorage } from '@/firebase';
+import { addDocumentNonBlocking } from '@/firebase/non-blocking-updates';
+import { collection, serverTimestamp } from 'firebase/firestore';
+import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
 import { ContactMessagesList } from '@/components/contact/contact-messages-list';
+import { useState } from 'react';
+
+const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
+const ACCEPTED_IMAGE_TYPES = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
 
 const contactFormSchema = z.object({
   name: z.string().min(2, { message: 'Name must be at least 2 characters.' }),
   email: z.string().email({ message: 'Please enter a valid email.' }),
   subject: z.string().min(5, { message: 'Subject must be at least 5 characters.' }),
   message: z.string().min(10, { message: 'Message must be at least 10 characters.' }),
+  attachment: z
+    .any()
+    .optional()
+    .refine((files) => !files || files.length === 0 || files?.[0]?.size <= MAX_FILE_SIZE, `Max file size is 5MB.`)
+    .refine(
+      (files) => !files || files.length === 0 || ACCEPTED_IMAGE_TYPES.includes(files?.[0]?.type),
+      '.jpg, .jpeg, .png and .webp files are accepted.'
+    ),
 });
 
 type ContactFormValues = z.infer<typeof contactFormSchema>;
@@ -27,19 +41,35 @@ type ContactFormValues = z.infer<typeof contactFormSchema>;
 export default function ContactPage() {
   const { toast } = useToast();
   const firestore = useFirestore();
-  
+  const storage = useStorage();
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
   const form = useForm<ContactFormValues>({
     resolver: zodResolver(contactFormSchema),
     defaultValues: { name: '', email: '', subject: '', message: '' },
   });
 
   async function onSubmit(data: ContactFormValues) {
-    if (!firestore) return;
+    if (!firestore || !storage) return;
 
+    setIsSubmitting(true);
+    
     try {
+      let attachmentUrl: string | undefined = undefined;
+
+      if (data.attachment && data.attachment.length > 0) {
+        const file = data.attachment[0] as File;
+        const storageRef = ref(storage, `dth_attachment/${Date.now()}_${file.name}`);
+        const uploadResult = await uploadBytes(storageRef, file);
+        attachmentUrl = await getDownloadURL(uploadResult.ref);
+      }
+
       const messagesCollection = collection(firestore, 'dth_contactMessages');
-      await addDoc(messagesCollection, {
-        ...data,
+      const { attachment, ...messageData } = data;
+      
+      addDocumentNonBlocking(messagesCollection, {
+        ...messageData,
+        attachmentUrl,
         submissionDate: serverTimestamp(),
       });
 
@@ -49,12 +79,14 @@ export default function ContactPage() {
       });
       form.reset();
     } catch (error) {
-      console.error("Error sending message:", error);
+      console.error('Error sending message:', error);
       toast({
         variant: 'destructive',
         title: 'Uh oh! Something went wrong.',
         description: 'There was a problem sending your message. Please try again.',
       });
+    } finally {
+        setIsSubmitting(false);
     }
   }
 
@@ -124,9 +156,32 @@ export default function ContactPage() {
                       </FormItem>
                     )}
                   />
+                  <FormField
+                    control={form.control}
+                    name="attachment"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Attachment (Optional)</FormLabel>
+                        <FormControl>
+                           <div className="relative">
+                            <Paperclip className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                            <Input
+                              type="file"
+                              className="pl-10"
+                              onChange={(e) => field.onChange(e.target.files)}
+                            />
+                          </div>
+                        </FormControl>
+                         <FormDescription>
+                          Attach a single image file (JPG, PNG, WEBP). Max size 5MB.
+                        </FormDescription>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
                   <div className="flex justify-end">
-                    <Button type="submit" disabled={form.formState.isSubmitting}>
-                      {form.formState.isSubmitting ? 'Sending...' : <> <Send className="mr-2 h-4 w-4" /> Send Message</>}
+                    <Button type="submit" disabled={isSubmitting}>
+                      {isSubmitting ? 'Sending...' : <> <Send className="mr-2 h-4 w-4" /> Send Message</>}
                     </Button>
                   </div>
                 </form>

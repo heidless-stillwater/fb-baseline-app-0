@@ -6,7 +6,8 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { AlertCircle } from 'lucide-react';
+import { AlertCircle, Paperclip } from 'lucide-react';
+import Link from 'next/link';
 
 type ContactMessage = {
   id: string;
@@ -14,6 +15,7 @@ type ContactMessage = {
   email: string;
   subject: string;
   message: string;
+  attachmentUrl?: string;
   submissionDate: {
     seconds: number;
     nanoseconds: number;
@@ -60,6 +62,7 @@ export function ContactMessagesList() {
                 <TableHead>Name</TableHead>
                 <TableHead>Email</TableHead>
                 <TableHead>Subject</TableHead>
+                <TableHead>Attachment</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -69,6 +72,15 @@ export function ContactMessagesList() {
                   <TableCell>{msg.name}</TableCell>
                   <TableCell>{msg.email}</TableCell>
                   <TableCell>{msg.subject}</TableCell>
+                  <TableCell>
+                    {msg.attachmentUrl ? (
+                      <Link href={msg.attachmentUrl} target="_blank" rel="noopener noreferrer" className="text-blue-500 hover:underline">
+                        <Paperclip className="h-4 w-4 inline-block" />
+                      </Link>
+                    ) : (
+                      'None'
+                    )}
+                  </TableCell>
                 </TableRow>
               ))}
             </TableBody>
