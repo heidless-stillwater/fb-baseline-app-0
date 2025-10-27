@@ -1,8 +1,8 @@
 export const firebaseConfig = {
-  "projectId": "spring-duality-472109-q9",
-  "appId": "1:1081605094138:web:e9eb7ece5a8a34ea43e743",
-  "apiKey": "AIzaSyDZ5Pf4SSqfXy95B363KkwO7NsDq9t-f_M",
-  "authDomain": "spring-duality-472109-q9.firebaseapp.com",
-  "measurementId": "",
-  "messagingSenderId": "1081605094138"
+  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
+  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
+  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
+  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
+  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
 };
