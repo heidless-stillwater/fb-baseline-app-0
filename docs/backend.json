@@ -1,0 +1,473 @@
+{
+  "entities": {
+    "UserProfile": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "UserProfile",
+      "type": "object",
+      "description": "Represents a user profile within the Clash Central application.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the UserProfile entity."
+        },
+        "email": {
+          "type": "string",
+          "description": "User's email address.",
+          "format": "email"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User's display name."
+        },
+        "profileImageUrl": {
+          "type": "string",
+          "description": "URL to the user's profile image.",
+          "format": "uri"
+        },
+        "joinDate": {
+          "type": "string",
+          "description": "Date and time when the user joined the platform.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "email",
+        "displayName",
+        "joinDate"
+      ]
+    },
+    "NewsArticle": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "NewsArticle",
+      "type": "object",
+      "description": "Represents a news article or tour update.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the NewsArticle entity."
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the news article."
+        },
+        "content": {
+          "type": "string",
+          "description": "Content of the news article."
+        },
+        "publishDate": {
+          "type": "string",
+          "description": "Date and time when the news article was published.",
+          "format": "date-time"
+        },
+        "authorId": {
+          "type": "string",
+          "description": "Reference to UserProfile. (Relationship: UserProfile 1:N NewsArticle)"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "content",
+        "publishDate",
+        "authorId"
+      ]
+    },
+    "Album": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Album",
+      "type": "object",
+      "description": "Represents an album in The Clash's discography.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Album entity."
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the album."
+        },
+        "releaseDate": {
+          "type": "string",
+          "description": "Release date of the album.",
+          "format": "date-time"
+        },
+        "coverImageUrl": {
+          "type": "string",
+          "description": "URL to the album cover image.",
+          "format": "uri"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "releaseDate",
+        "coverImageUrl"
+      ]
+    },
+    "Song": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Song",
+      "type": "object",
+      "description": "Represents a song in The Clash's discography.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Song entity."
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the song."
+        },
+        "duration": {
+          "type": "number",
+          "description": "Duration of the song in seconds."
+        },
+        "albumId": {
+          "type": "string",
+          "description": "Reference to Album. (Relationship: Album 1:N Song)"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "duration",
+        "albumId"
+      ]
+    },
+    "GalleryItem": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "GalleryItem",
+      "type": "object",
+      "description": "Represents an image or video in the band's gallery.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the GalleryItem entity."
+        },
+        "mediaUrl": {
+          "type": "string",
+          "description": "URL to the media file (image or video).",
+          "format": "uri"
+        },
+        "description": {
+          "type": "string",
+          "description": "Description of the gallery item."
+        },
+        "uploadDate": {
+          "type": "string",
+          "description": "Date and time when the gallery item was uploaded.",
+          "format": "date-time"
+        },
+        "uploaderId": {
+          "type": "string",
+          "description": "Reference to UserProfile. (Relationship: UserProfile 1:N GalleryItem)"
+        }
+      },
+      "required": [
+        "id",
+        "mediaUrl",
+        "uploadDate",
+        "uploaderId"
+      ]
+    },
+    "ForumThread": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "ForumThread",
+      "type": "object",
+      "description": "Represents a thread in the community forum.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the ForumThread entity."
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the forum thread."
+        },
+        "content": {
+          "type": "string",
+          "description": "Content of the initial post in the thread."
+        },
+        "creationDate": {
+          "type": "string",
+          "description": "Date and time when the forum thread was created.",
+          "format": "date-time"
+        },
+        "creatorId": {
+          "type": "string",
+          "description": "Reference to UserProfile. (Relationship: UserProfile 1:N ForumThread)"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "content",
+        "creationDate",
+        "creatorId"
+      ]
+    },
+    "ForumPost": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "ForumPost",
+      "type": "object",
+      "description": "Represents a post within a forum thread.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the ForumPost entity."
+        },
+        "content": {
+          "type": "string",
+          "description": "Content of the forum post."
+        },
+        "creationDate": {
+          "type": "string",
+          "description": "Date and time when the forum post was created.",
+          "format": "date-time"
+        },
+        "authorId": {
+          "type": "string",
+          "description": "Reference to UserProfile. (Relationship: UserProfile 1:N ForumPost)"
+        },
+        "threadId": {
+          "type": "string",
+          "description": "Reference to ForumThread. (Relationship: ForumThread 1:N ForumPost)"
+        }
+      },
+      "required": [
+        "id",
+        "content",
+        "creationDate",
+        "authorId",
+        "threadId"
+      ]
+    },
+    "ContactMessage": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "ContactMessage",
+      "type": "object",
+      "description": "Represents a contact message submitted by a user.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the ContactMessage entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the person sending the message."
+        },
+        "email": {
+          "type": "string",
+          "description": "Email address of the person sending the message.",
+          "format": "email"
+        },
+        "subject": {
+          "type": "string",
+          "description": "Subject of the contact message."
+        },
+        "message": {
+          "type": "string",
+          "description": "Content of the contact message."
+        },
+        "attachmentUrl": {
+          "type": "string",
+          "description": "URL to the attached file, if any.",
+          "format": "uri"
+        },
+        "submissionDate": {
+          "type": "string",
+          "description": "Date and time when the contact message was submitted.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "email",
+        "subject",
+        "message",
+        "submissionDate"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "UserProfile",
+          "schema": {
+            "$ref": "#/backend/entities/UserProfile"
+          },
+          "description": "Stores user profile information. Path-based ownership ensures only the user can modify their profile.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/news_articles/{newsArticleId}",
+        "definition": {
+          "entityName": "NewsArticle",
+          "schema": {
+            "$ref": "#/backend/entities/NewsArticle"
+          },
+          "description": "Stores news articles and tour updates. Access control based on authorId and potentially global roles for content management.",
+          "params": [
+            {
+              "name": "newsArticleId",
+              "description": "The unique identifier of the news article."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/albums/{albumId}",
+        "definition": {
+          "entityName": "Album",
+          "schema": {
+            "$ref": "#/backend/entities/Album"
+          },
+          "description": "Stores album information.  Globally accessible.",
+          "params": [
+            {
+              "name": "albumId",
+              "description": "The unique identifier of the album."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/albums/{albumId}/songs/{songId}",
+        "definition": {
+          "entityName": "Song",
+          "schema": {
+            "$ref": "#/backend/entities/Song"
+          },
+          "description": "Stores song information for each album. Access control is inherited from the parent album.",
+          "params": [
+            {
+              "name": "albumId",
+              "description": "The unique identifier of the album."
+            },
+            {
+              "name": "songId",
+              "description": "The unique identifier of the song."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/gallery_items/{galleryItemId}",
+        "definition": {
+          "entityName": "GalleryItem",
+          "schema": {
+            "$ref": "#/backend/entities/GalleryItem"
+          },
+          "description": "Stores gallery items (images, videos). Includes uploaderId for filtering list operations.",
+          "params": [
+            {
+              "name": "galleryItemId",
+              "description": "The unique identifier of the gallery item."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/forum_threads/{threadId}",
+        "definition": {
+          "entityName": "ForumThread",
+          "schema": {
+            "$ref": "#/backend/entities/ForumThread"
+          },
+          "description": "Stores forum threads. Includes creatorId for filtering list operations.",
+          "params": [
+            {
+              "name": "threadId",
+              "description": "The unique identifier of the forum thread."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/forum_threads/{threadId}/forum_posts/{postId}",
+        "definition": {
+          "entityName": "ForumPost",
+          "schema": {
+            "$ref": "#/backend/entities/ForumPost"
+          },
+          "description": "Stores forum posts within each thread. Access control inherited from the parent thread.",
+          "params": [
+            {
+              "name": "threadId",
+              "description": "The unique identifier of the forum thread."
+            },
+            {
+              "name": "postId",
+              "description": "The unique identifier of the forum post."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/contact_messages/{messageId}",
+        "definition": {
+          "entityName": "ContactMessage",
+          "schema": {
+            "$ref": "#/backend/entities/ContactMessage"
+          },
+          "description": "Stores contact messages submitted by users. Access control managed through roles (e.g., /roles_support/{uid}).",
+          "params": [
+            {
+              "name": "messageId",
+              "description": "The unique identifier of the contact message."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/roles_admin/{userId}",
+        "definition": {
+          "entityName": "UserProfile",
+          "schema": {
+            "$ref": "#/backend/entities/UserProfile"
+          },
+          "description": "Collection to store admin roles. Existence of a document indicates admin privileges.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/roles_support/{userId}",
+        "definition": {
+          "entityName": "UserProfile",
+          "schema": {
+            "$ref": "#/backend/entities/UserProfile"
+          },
+          "description": "Collection to store support roles. Existence of a document indicates support privileges (e.g., access to contact messages).",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore structure is designed to be secure, scalable, and easily debuggable, following the principles of Authorization Independence, Clarity of Intent, DBAC (Database-Based Access Control), and QAPs (Rules are not Filters). Authorization Independence is achieved through denormalization, specifically for collaborative data using Membership Maps, and for hierarchical data by including owner references in subcollections.\n\n*   **User Profiles:** Stored in `/users/{userId}`. This enables path-based ownership for user-specific data, providing a simple and secure way to manage user data.\n*   **News Articles:** Stored in `/news_articles/{newsArticleId}`.  Each document contains an `authorId` which links to the author of the article. This structure enables efficient listing and filtering of news articles.\n*   **Albums:** Stored in `/albums/{albumId}`.  Albums are globally accessible and do not require specific authorization beyond potential read access.\n*   **Songs:** Stored in `/albums/{albumId}/songs/{songId}`.  The `song` documents inherit access control from their parent `album`, simplifying rules.  Songs include the `albumId` which could be validated for data integrity, though this is primarily for application logic and not security.\n*   **Gallery Items:** Stored in `/gallery_items/{galleryItemId}`. Each item includes an `uploaderId`, this enables list operations that are securely filtered based on the `uploaderId`.\n*   **Forum Threads:** Stored in `/forum_threads/{threadId}`. Each thread includes the `creatorId` which enables list operations that are securely filtered based on the `creatorId`.\n*   **Forum Posts:** Stored in `/forum_threads/{threadId}/forum_posts/{postId}`. Forum posts are stored as a subcollection of Forum Threads.  This structure continues the hierarchy, making security rules efficient and easy to understand.\n*   **Contact Messages:** Stored in `/contact_messages/{messageId}`.  These are general inquiries and should be accessible to authorized support personnel.  Access control can be managed through a dedicated `/roles_support/{uid}` collection. This avoids relying on custom claims, adhering to the DBAC principle, and allows for simple existence checks in the security rules.\n\nThis structure achieves Authorization Independence by denormalizing authorization data. For example, while not explicitly demonstrated here, if albums had collaborators, a `members` map could be added to each `album` document to determine read/write access without needing `get()` calls.  QAPs are supported through structural segregation.  Public data (e.g., albums, news articles) is stored separately from private data (e.g., user profiles), and access control is based on the existence of documents in `/roles_*` collections or the `uploaderId` in `gallery_items`, enabling secure `list` operations."
+  }
+}
