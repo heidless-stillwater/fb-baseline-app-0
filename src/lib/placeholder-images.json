@@ -1,3 +1,112 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-1",
+      "description": "The Clash performing on stage",
+      "imageUrl": "https://images.unsplash.com/photo-1717978227391-fe68c7a9e02a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxiYW5kJTIwY29uY2VydHxlbnwwfHx8fDE3NjE1NTc2NTZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "band concert"
+    },
+    {
+      "id": "news-1",
+      "description": "The Clash in a recording studio",
+      "imageUrl": "https://images.unsplash.com/photo-1664817559603-3831ba34c112?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxiYW5kJTIwc3R1ZGlvfGVufDB8fHx8MTc2MTU3MjAyNnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "band studio"
+    },
+    {
+      "id": "news-2",
+      "description": "A crowd at a concert",
+      "imageUrl": "https://images.unsplash.com/photo-1533137098665-47ca60257cec?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxjb25jZXJ0JTIwY3Jvd2R8ZW58MHx8fHwxNzYxNTA0NzYxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "concert crowd"
+    },
+    {
+      "id": "news-3",
+      "description": "Close up of a guitar",
+      "imageUrl": "https://images.unsplash.com/photo-1508186736123-44a5fcb36f9f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxlbGVjdHJpYyUyMGd1aXRhcnxlbnwwfHx8fDE3NjE1NDU1NDR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "electric guitar"
+    },
+    {
+      "id": "album-1",
+      "description": "Album cover for The Clash",
+      "imageUrl": "https://images.unsplash.com/photo-1494232410401-ad00d5433cfa?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxhbGJ1bSUyMGNvdmVyfGVufDB8fHx8MTc2MTU0MDA0MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "album cover"
+    },
+    {
+      "id": "album-2",
+      "description": "Album cover for Give 'Em Enough Rope",
+      "imageUrl": "https://images.unsplash.com/photo-1520262494112-9fe481d36ec3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxhbGJ1bSUyMGFydHxlbnwwfHx8fDE3NjE0OTI5NDB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "album art"
+    },
+    {
+      "id": "album-3",
+      "description": "Album cover for London Calling",
+      "imageUrl": "https://images.unsplash.com/photo-1618331833071-ce81bd50d300?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxhYnN0cmFjdCUyMGFydHxlbnwwfHx8fDE3NjE1MDMwMzJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "abstract art"
+    },
+    {
+      "id": "album-4",
+      "description": "Album cover for Sandinista!",
+      "imageUrl": "https://images.unsplash.com/photo-1542216515-4e6a586c1ca0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx2aW50YWdlJTIwcGhvdG98ZW58MHx8fHwxNzYxNTY2MDY4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "vintage photo"
+    },
+    {
+      "id": "album-5",
+      "description": "Album cover for Combat Rock",
+      "imageUrl": "https://images.unsplash.com/photo-1533208087231-c3618eab623c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxtb2Rlcm4lMjBhcnR8ZW58MHx8fHwxNzYxNTQ2ODk5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "modern art"
+    },
+    {
+      "id": "album-6",
+      "description": "Album cover for Cut the Crap",
+      "imageUrl": "https://images.unsplash.com/photo-1508162326105-bb8eac9e4630?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxncmFmZml0aSUyMHdhbGx8ZW58MHx8fHwxNzYxNTM5MzE0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "graffiti wall"
+    },
+    {
+      "id": "gallery-1",
+      "description": "The Clash posing for a photo",
+      "imageUrl": "https://images.unsplash.com/photo-1580843012348-51937a2b8f5e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxiYW5kJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzYxNDk0ODExfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "band portrait"
+    },
+    {
+      "id": "gallery-2",
+      "description": "Live concert shot",
+      "imageUrl": "https://images.unsplash.com/photo-1506157786151-b8491531f063?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtdXNpYyUyMGZlc3RpdmFsfGVufDB8fHx8MTc2MTUyMDA1M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "music festival"
+    },
+    {
+      "id": "gallery-3",
+      "description": "Black and white photo of the band",
+      "imageUrl": "https://images.unsplash.com/photo-1658806801893-efd232b188e1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHx2aW50YWdlJTIwYmFuZHxlbnwwfHx8fDE3NjE1NzIwMjZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "vintage band"
+    },
+    {
+      "id": "gallery-4",
+      "description": "Joe Strummer singing",
+      "imageUrl": "https://images.unsplash.com/photo-1683626087787-1fb878dd6d31?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxzaW5nZXIlMjBtaWNyb3Bob25lfGVufDB8fHx8MTc2MTU1NzY1Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "singer microphone"
+    },
+    {
+      "id": "gallery-5",
+      "description": "Mick Jones playing guitar",
+      "imageUrl": "https://images.unsplash.com/photo-1673827031766-1a960e7bb278?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Z3VpdGFyaXN0JTIwc3RhZ2V8ZW58MHx8fHwxNzYxNTIzMDQxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "guitarist stage"
+    },
+    {
+      "id": "gallery-6",
+      "description": "Paul Simonon with his bass",
+      "imageUrl": "https://images.unsplash.com/photo-1614464160728-b3011bbf40c4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxiYXNzJTIwcGxheWVyfGVufDB8fHx8MTc2MTU2NzU3OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "bass player"
+    },
+    {
+      "id": "gallery-7",
+      "description": "Topper Headon on drums",
+      "imageUrl": "https://images.unsplash.com/photo-1656880692552-c844fc7e4090?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxkcnVtbWVyJTIwY29uY2VydHxlbnwwfHx8fDE3NjE1NzIwMjV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "drummer concert"
+    },
+    {
+      "id": "gallery-8",
+      "description": "Iconic band logo",
+      "imageUrl": "https://images.unsplash.com/photo-1468528885091-58bab38a6632?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxiYW5kJTIwbG9nb3xlbnwwfHx8fDE3NjE1NzIwMjZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "band logo"
+    }
+  ]
 }
