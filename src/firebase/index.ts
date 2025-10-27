@@ -33,10 +33,11 @@ export function initializeFirebase() {
 }
 
 export function getSdks(firebaseApp: FirebaseApp) {
+  const databaseId = process.env.NEXT_PUBLIC_FIREBASE_DATABASE_ID;
   return {
     firebaseApp,
     auth: getAuth(firebaseApp),
-    firestore: getFirestore(firebaseApp)
+    firestore: getFirestore(firebaseApp, databaseId)
   };
 }
 
